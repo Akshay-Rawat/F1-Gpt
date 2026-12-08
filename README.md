@@ -18,6 +18,7 @@ Embeddings	Google Gemini embedding model
 Vector database	DataStax Astra DB
 Data loading	Custom scraping/seed script (scripts/)
 ⚙️ How It Works
+
           ┌──────────────┐      embed       ┌──────────────┐
 F1 pages ─▶  scrape &     ├────────────────▶│   Astra DB    │
           │  chunk text  │                  │ (vector store)│
@@ -30,6 +31,7 @@ User question ──▶ embed question ─────────────�
                                           │  Gemini Flash    │──▶ Answer
                                           │ (question + context)
                                           └──────────────────┘
+                                          
 Ingest: the seed script scrapes F1 sources, splits the text into chunks and stores each chunk's embedding in Astra DB.
 Retrieve: a user's question is embedded and compared against the stored vectors to find the closest chunks.
 Generate: the question and the retrieved context are sent to Gemini Flash, which answers based on that context.
